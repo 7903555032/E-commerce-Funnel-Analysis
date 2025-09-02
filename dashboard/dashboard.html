@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>E-commerce Funnel & User Analysis</h1>
+    </header>
+    <main class="dashboard-grid">
+        <div class="card">
+            <h2>Purchase Funnel</h2>
+            <p>Conversion from one stage to the next.</p>
+            <canvas id="funnelChart"></canvas>
+        </div>
+        <div class="card">
+            <h2>User Segments</h2>
+            <p>Distribution of one-time vs. repeat buyers.</p>
+            <canvas id="segmentChart"></canvas>
+        </div>
+        <div class="card kpi">
+            <h3>View-to-Cart Rate</h3>
+            <p id="viewToCartRate">--%</p>
+        </div>
+        <div class="card kpi">
+            <h3>Cart-to-Purchase Rate</h3>
+            <p id="cartToPurchaseRate">--%</p>
+        </div>
+    </main>
+
+    <script>
+    // --- Data Loading and Chart Creation ---
+    async function loadDashboard() {
+        // Load funnel data
+        const funnelResponse = await fetch('../data/results/funnel_data.csv');
+        const funnelCsvText = await funnelResponse.text();
+        const funnelRows = funnelCsvText.split('\n').slice(1); // remove header
+        
+        const funnelLabels = [];
+        const funnelCounts = [];
+        funnelRows.forEach(row => {
+            const cols = row.split(',');
+            if(cols.length > 1) {
+                funnelLabels.push(cols[0]);
+                funnelCounts.push(parseInt(cols[1]));
+            }
+        });
+
+        // Load segmentation data
+        const segmentResponse = await fetch('../data/results/segmentation_data.csv');
+        const segmentCsvText = await segmentResponse.text();
+        const segmentRows = segmentCsvText.split('\n').slice(1);
+        
+        const segmentLabels = [];
+        const segmentCounts = [];
+        segmentRows.forEach(row => {
+            const cols = row.split(',');
+            if(cols.length > 1) {
+                segmentLabels.push(cols[0]);
+                segmentCounts.push(parseInt(cols[1]));
+            }
+        });
+        
+        // --- Populate KPIs ---
+        const viewToCart = (funnelCounts[1] / funnelCounts[0] * 100).toFixed(1);
+        const cartToPurchase = (funnelCounts[2] / funnelCounts[1] * 100).toFixed(1);
+        document.getElementById('viewToCartRate').innerText = `${viewToCart}%`;
+        document.getElementById('cartToPurchaseRate').innerText = `${cartToPurchase}%`;
+        
+        // --- Create Funnel Chart ---
+        const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+        new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: funnelLabels,
+                datasets: [{
+                    label: 'Unique Users',
+                    data: funnelCounts,
+                    backgroundColor: ['#4A90E2', '#F5A623', '#50E3C2']
+                }]
+            },
+            options: { indexAxis: 'y', responsive: true }
+        });
+
+        // --- Create Segment Chart ---
+        const segmentCtx = document.getElementById('segmentChart').getContext('2d');
+        new Chart(segmentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: segmentLabels,
+                datasets: [{
+                    data: segmentCounts,
+                    backgroundColor: ['#BD10E0', '#7ED321']
+                }]
+            },
+            options: { responsive: true }
+        });
+    }
+
+    loadDashboard();
+    </script>
+</body>
+</html>

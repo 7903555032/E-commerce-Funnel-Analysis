@@ -1,0 +1,16 @@
+## Dashboard Design & Purpose
+
+A static analysis is a snapshot in time. To truly empower a business, data needs to be accessible and up-to-date. This proposed dashboard, designed for a tool like **Power BI** or **Tableau**, would serve that purpose.
+
+### Key Performance Indicators (KPIs) on the Dashboard:
+
+1.  **Funnel Conversion Rates (Week-over-Week):** Tracks the health of the customer journey, immediately flagging if a recent website change negatively impacted conversions.
+2.  **User Segment Distribution:** Shows the percentage of new vs. repeat customers, giving a clear view of customer retention success.
+3.  **Top 10 Products by Views vs. Purchases:** Identifies products that are popular but don't sell well, pointing to potential issues with pricing, descriptions, or images.
+4.  **Cart Abandonment Rate (Daily Trend):** Monitors the checkout process health. A sudden spike could indicate a technical bug.
+
+### How it Solves Business Problems:
+
+* **From Reactive to Proactive:** Instead of waiting for monthly reports, the product team can see daily trends and react instantly.
+* **Clear Communication:** It translates complex SQL queries into simple, visual charts, making the insights accessible to everyone, from marketing managers to executives.
+* **Data-Driven Decisions:** It provides the evidence needed to prioritize initiatives. For example, if the dashboard shows a high drop-off on a specific product page, the team knows exactly where to focus their A/B testing efforts.
